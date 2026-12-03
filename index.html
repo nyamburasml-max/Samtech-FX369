@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAMTECH FX369</title>
+<style>
+body {
+  background:#07111f;
+  color:white;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  padding:20px;
+}
+h1 {color:#00e5a0;}
+.card {
+  background:#13243a;
+  padding:22px;
+  border-radius:15px;
+  margin:20px auto;
+  max-width:420px;
+}
+select,button {
+  padding:14px;
+  border-radius:8px;
+  border:none;
+  font-size:16px;
+  margin:8px;
+}
+button {
+  background:#00e5a0;
+  font-weight:bold;
+  cursor:pointer;
+}
+.signal {
+  font-size:32px;
+  font-weight:bold;
+  padding:20px;
+  border-radius:12px;
+  margin-top:20px;
+}
+.buy {background:#00c853;color:white;}
+.sell {background:#e53935;color:white;}
+.wait {background:#ffca28;color:black;}
+</style>
+</head>
+<body>
+
+<h1>SAMTECH FX369</h1>
+<p>FAST FOREX SIGNAL ANALYZER</p>
+
+<div class="card">
+<h2>Choose Forex Pair</h2>
+
+<select id="pair">
+<option>EUR/USD</option>
+<option>GBP/USD</option>
+<option>USD/JPY</option>
+<option>USD/CHF</option>
+<option>AUD/USD</option>
+<option>USD/CAD</option>
+<option>NZD/USD</option>
+</select>
+
+<br>
+
+<button onclick="analyze()">ANALYZE NOW</button>
+
+<div id="signal" class="signal wait">
+WAIT / HOLD
+</div>
+
+<h3 id="pairname">EUR/USD</h3>
+<p id="reason">Waiting for market analysis...</p>
+<p id="time"></p>
+</div>
+
+<script>
+function analyze() {
+ const pair = document.getElementById("pair").value;
+ const signal = document.getElementById("signal");
+ const reason = document.getElementById("reason");
+
+ signal.className = "signal wait";
+ signal.innerText = "WAIT / HOLD";
+ document.getElementById("pairname").innerText = pair;
+
+ reason.innerText =
+ "No live market data connected. This is a waiting signal, not a confirmed trade.";
+
+ document.getElementById("time").innerText =
+ "Analysis: " + new Date().toLocaleTimeString();
+}
+</script>
+
+</body>
+</html>
