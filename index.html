@@ -3,96 +3,224 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAMTECH FX369</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAMTECH FX369 PRO</title>
 <style>
-body {
-  background:#07111f;
-  color:white;
-  font-family:Arial,sans-serif;
-  text-align:center;
-  padding:20px;
-}
-h1 {color:#00e5a0;}
-.card {
-  background:#13243a;
-  padding:22px;
-  border-radius:15px;
-  margin:20px auto;
-  max-width:420px;
-}
-select,button {
-  padding:14px;
-  border-radius:8px;
-  border:none;
-  font-size:16px;
-  margin:8px;
-}
-button {
-  background:#00e5a0;
-  font-weight:bold;
-  cursor:pointer;
-}
-.signal {
-  font-size:32px;
-  font-weight:bold;
-  padding:20px;
-  border-radius:12px;
-  margin-top:20px;
-}
-.buy {background:#00c853;color:white;}
-.sell {background:#e53935;color:white;}
-.wait {background:#ffca28;color:black;}
+*{box-sizing:border-box}
+body{margin:0;background:#07111e;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;background:#10243b;padding:22px 10px;border-bottom:2px solid #00d69a}
+header h1{color:#00e6a2;margin:0;font-size:27px}
+header p{color:#a9bfd2}
+main{max-width:1100px;width:94%;margin:auto}
+.card{background:#11263c;border:1px solid #29425a;border-radius:12px;padding:15px;margin:15px 0}
+h2{font-size:18px;color:#00e6a2}
+h3{font-size:15px;color:#c2d6e8}
+select,button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:7px;font-size:15px}
+select{background:#203b55;color:white}
+button{background:#00d69a;color:#001b18;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.metric{background:#1b354d;padding:12px;border-radius:8px}
+.metric strong{display:block;color:#00e6a2;margin-bottom:7px}
+.metric span{font-size:14px}
+.green{color:#00e676}.red{color:#ff5555}.yellow{color:#ffd43b}
+.signal{text-align:center;background:#1b354d;padding:20px;border-radius:10px}
+.signal h1{font-size:34px}
+#chart{height:430px;width:100%}
+#technical{height:450px;width:100%}
+.small{font-size:12px;color:#a9bfd2;line-height:1.6}
+footer{text-align:center;padding:25px;color:#91a5bb}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
+<header>
+<h1>SAMTECH FX369 PRO</h1>
+<p>ADVANCED FOREX ANALYSIS SYSTEM</p>
+<p>Smart Analysis • Better Decisions • Risk Control</p>
+</header>
 
-<h1>SAMTECH FX369</h1>
-<p>FAST FOREX SIGNAL ANALYZER</p>
-
+<main>
 <div class="card">
-<h2>Choose Forex Pair</h2>
-
-<select id="pair">
-<option>EUR/USD</option>
-<option>GBP/USD</option>
-<option>USD/JPY</option>
-<option>USD/CHF</option>
-<option>AUD/USD</option>
-<option>USD/CAD</option>
-<option>NZD/USD</option>
+<h2>🌍 MARKET SELECTION</h2>
+<select id="pair" onchange="updateMarket()">
+<option value="FX:EURUSD">EUR/USD</option>
+<option value="FX:GBPUSD">GBP/USD</option>
+<option value="FX:USDJPY">USD/JPY</option>
+<option value="FX:AUDUSD">AUD/USD</option>
+<option value="FX:USDCAD">USD/CAD</option>
+<option value="FX:USDCHF">USD/CHF</option>
+<option value="FX:NZDUSD">NZD/USD</option>
+<option value="FX:EURJPY">EUR/JPY</option>
+<option value="FX:GBPJPY">GBP/JPY</option>
 </select>
 
-<br>
-
-<button onclick="analyze()">ANALYZE NOW</button>
-
-<div id="signal" class="signal wait">
-WAIT / HOLD
+<select id="tf" onchange="updateMarket()">
+<option value="5">5 Minutes</option>
+<option value="15" selected>15 Minutes</option>
+<option value="30">30 Minutes</option>
+<option value="60">1 Hour</option>
+<option value="240">4 Hours</option>
+<option value="D">Daily</option>
+<option value="W">Weekly</option>
+</select>
 </div>
 
-<h3 id="pairname">EUR/USD</h3>
-<p id="reason">Waiting for market analysis...</p>
-<p id="time"></p>
+<div class="card">
+<h2>📈 LIVE TRADINGVIEW CHART</h2>
+<div id="chart"></div>
+<p class="small">Live chart supplied by TradingView. Internet connection required.</p>
 </div>
+
+<div class="card">
+<h2>🤖 TECHNICAL ANALYSIS</h2>
+<div id="technical"></div>
+<p class="small">TradingView technical summary. Indicator ratings are not guaranteed trading signals.</p>
+</div>
+
+<div class="card">
+<h2>🚦 FX369 MARKET SIGNAL</h2>
+<div class="signal">
+<h3 id="market">EUR/USD</h3>
+<h1 id="signal" class="yellow">WAIT 🟡</h1>
+<p id="signalInfo">Review technical indicators before trading.</p>
+<p class="small">This signal is a technical-rating guide, not an independently verified prediction.</p>
+</div>
+</div>
+
+<div class="card">
+<h2>📊 SUPPORT & RESISTANCE</h2>
+<div class="grid">
+<div class="metric"><strong>Resistance 2</strong><span id="r2">Awaiting data</span></div>
+<div class="metric"><strong>Resistance 1</strong><span id="r1">Awaiting data</span></div>
+<div class="metric"><strong>Pivot Point</strong><span id="pivot">Awaiting data</span></div>
+<div class="metric"><strong>Support 1</strong><span id="s1">Awaiting data</span></div>
+<div class="metric"><strong>Support 2</strong><span id="s2">Awaiting data</span></div>
+</div>
+<p class="small">These levels are calculated from the previous completed daily candle once market data is connected.</p>
+</div>
+
+<div class="card">
+<h2>📐 FIBONACCI RETRACEMENT</h2>
+<div class="grid">
+<div class="metric"><strong>23.6%</strong><span id="fib236">Awaiting data</span></div>
+<div class="metric"><strong>38.2%</strong><span id="fib382">Awaiting data</span></div>
+<div class="metric"><strong>50%</strong><span id="fib50">Awaiting data</span></div>
+<div class="metric"><strong>61.8%</strong><span id="fib618">Awaiting data</span></div>
+<div class="metric"><strong>78.6%</strong><span id="fib786">Awaiting data</span></div>
+</div>
+<p class="small">Fibonacci levels require a selected swing high and swing low. Connect price data and swing detection to calculate them automatically.</p>
+</div>
+
+<div class="card">
+<h2>📚 INDICATOR CHECKLIST</h2>
+<div class="grid">
+<div class="metric"><strong>RSI (14)</strong><span>Momentum / overbought / oversold</span></div>
+<div class="metric"><strong>MACD</strong><span>Trend momentum and crossovers</span></div>
+<div class="metric"><strong>EMA 20</strong><span>Short-term trend</span></div>
+<div class="metric"><strong>EMA 50</strong><span>Medium-term trend</span></div>
+<div class="metric"><strong>EMA 100</strong><span>Trend direction</span></div>
+<div class="metric"><strong>EMA 200</strong><span>Long-term trend</span></div>
+<div class="metric"><strong>Bollinger Bands</strong><span>Volatility and price extremes</span></div>
+<div class="metric"><strong>ATR</strong><span>Market volatility</span></div>
+</div>
+</div>
+
+<div class="card">
+<h2>🕯️ PRICE ACTION ANALYSIS</h2>
+<div class="grid">
+<div class="metric"><strong>Candlestick Patterns</strong><span>Engulfing, Doji, Pin Bar</span></div>
+<div class="metric"><strong>Market Structure</strong><span>HH, HL, LH, LL</span></div>
+<div class="metric"><strong>BOS / CHoCH</strong><span>Structure breaks and changes</span></div>
+<div class="metric"><strong>Liquidity</strong><span>Sweeps and stop-hunt zones</span></div>
+<div class="metric"><strong>Trend</strong><span>Bullish / Bearish / Sideways</span></div>
+<div class="metric"><strong>Volume</strong><span>Tick-volume confirmation where available</span></div>
+</div>
+<p class="small">These are analysis categories, not detected live patterns yet. Automated pattern detection requires historical candle data.</p>
+</div>
+
+<div class="card">
+<h2>🎯 TRADE PLANNING</h2>
+<div class="grid">
+<div class="metric"><strong>Entry</strong><span>Confirm setup first</span></div>
+<div class="metric"><strong>Stop Loss</strong><span>Beyond invalidation level</span></div>
+<div class="metric"><strong>Take Profit 1</strong><span>First target</span></div>
+<div class="metric"><strong>Take Profit 2</strong><span>Second target</span></div>
+</div>
+<p class="small">Do not use these labels as actual calculated trade prices. Risk and reward calculations require connected market data and a confirmed setup.</p>
+</div>
+
+<div class="card">
+<h2>🛡️ RISK MANAGEMENT</h2>
+<p>✔ Always use stop loss.</p>
+<p>✔ Avoid overtrading.</p>
+<p>✔ Check higher timeframes.</p>
+<p>✔ Protect your capital.</p>
+<p>✔ Avoid trading during major news without a plan.</p>
+</div>
+</main>
+
+<footer>
+<h3>SAMTECH FX369 PRO</h3>
+<p>Forex Market Analysis Platform</p>
+<p>Powered by TradingView Charts</p>
+<p>© 2026 SAMTECH FX369</p>
+</footer>
 
 <script>
-function analyze() {
- const pair = document.getElementById("pair").value;
- const signal = document.getElementById("signal");
- const reason = document.getElementById("reason");
+const names={
+"FX:EURUSD":"EUR/USD","FX:GBPUSD":"GBP/USD",
+"FX:USDJPY":"USD/JPY","FX:AUDUSD":"AUD/USD",
+"FX:USDCAD":"USD/CAD","FX:USDCHF":"USD/CHF",
+"FX:NZDUSD":"NZD/USD","FX:EURJPY":"EUR/JPY",
+"FX:GBPJPY":"GBP/JPY"
+};
 
- signal.className = "signal wait";
- signal.innerText = "WAIT / HOLD";
- document.getElementById("pairname").innerText = pair;
-
- reason.innerText =
- "No live market data connected. This is a waiting signal, not a confirmed trade.";
-
- document.getElementById("time").innerText =
- "Analysis: " + new Date().toLocaleTimeString();
+function widget(id,file,config){
+const el=document.getElementById(id);
+el.innerHTML="";
+const wrap=document.createElement("div");
+wrap.style.width="100%";
+wrap.style.height="100%";
+const inner=document.createElement("div");
+inner.className="tradingview-widget-container__widget";
+inner.style.height="100%";
+const script=document.createElement("script");
+script.src="https://s3.tradingview.com/external-embedding/embed-widget-"+file+".js";
+script.async=true;
+script.innerHTML=JSON.stringify(config);
+wrap.appendChild(inner);
+wrap.appendChild(script);
+el.appendChild(wrap);
 }
-</script>
 
+function updateMarket(){
+const pair=document.getElementById("pair").value;
+const tf=document.getElementById("tf").value;
+document.getElementById("market").textContent=names[pair];
+
+document.getElementById("signal").textContent="WAIT 🟡";
+document.getElementById("signal").className="yellow";
+document.getElementById("signalInfo").textContent=
+"Check the technical analysis panel for current market ratings.";
+
+widget("chart","advanced-chart",{
+autosize:true,symbol:pair,interval:tf,
+timezone:"Africa/Nairobi",theme:"dark",style:"1",
+locale:"en",allow_symbol_change:true,
+hide_side_toolbar:false,details:true,
+calendar:false,support_host:"https://www.tradingview.com"
+});
+
+widget("technical","technical-analysis",{
+interval:"1h",width:"100%",height:"100%",
+isTransparent:true,symbol:pair,
+showIntervalTabs:true,displayMode:"single",
+colorTheme:"dark",locale:"en"
+});
+}
+
+updateMarket();
+</script>
 </body>
-</html>
+  </html>
+
