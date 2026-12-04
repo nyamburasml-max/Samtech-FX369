@@ -1,226 +1,369 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SAMTECH FX369 PRO</title>
+<meta name="theme-color" content="#07111f">
+<title>SAMTECH FX369 | Forex Intelligence</title>
 <style>
+:root {
+--bg:#07111f;--panel:#101d2e;--line:#263850;
+--text:#edf4ff;--muted:#9db0c8;
+--green:#20c77a;--red:#ff5d68;--yellow:#f4c34f;
+--blue:#63a8ff;--radius:16px
+}
 *{box-sizing:border-box}
-body{margin:0;background:#07111e;color:#fff;font-family:Arial,sans-serif}
-header{text-align:center;background:#10243b;padding:22px 10px;border-bottom:2px solid #00d69a}
-header h1{color:#00e6a2;margin:0;font-size:27px}
-header p{color:#a9bfd2}
-main{max-width:1100px;width:94%;margin:auto}
-.card{background:#11263c;border:1px solid #29425a;border-radius:12px;padding:15px;margin:15px 0}
-h2{font-size:18px;color:#00e6a2}
-h3{font-size:15px;color:#c2d6e8}
-select,button{width:100%;padding:13px;margin:6px 0;border:0;border-radius:7px;font-size:15px}
-select{background:#203b55;color:white}
-button{background:#00d69a;color:#001b18;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.metric{background:#1b354d;padding:12px;border-radius:8px}
-.metric strong{display:block;color:#00e6a2;margin-bottom:7px}
-.metric span{font-size:14px}
-.green{color:#00e676}.red{color:#ff5555}.yellow{color:#ffd43b}
-.signal{text-align:center;background:#1b354d;padding:20px;border-radius:10px}
-.signal h1{font-size:34px}
-#chart{height:430px;width:100%}
-#technical{height:450px;width:100%}
-.small{font-size:12px;color:#a9bfd2;line-height:1.6}
-footer{text-align:center;padding:25px;color:#91a5bb}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
+body{
+margin:0;background:radial-gradient(ellipse at top,#122944,#07111f 65%);
+color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif
+}
+button,input,select{font:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#1a2c43;color:var(--text);padding:10px 13px;border-radius:10px;font-weight:650}
+button.primary{background:var(--green);color:#041b12;border-color:var(--green)}
+button.ghost{background:transparent}
+.wrap{max-width:1180px;margin:auto;padding:16px}
+.top,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top{padding:10px 0 20px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#1cc982,#2475db);display:grid;place-items:center;font-weight:900;color:#04111d}
+h1{font-size:20px;margin:0}
+.sub,.small,.muted{color:var(--muted)}
+.sub,.small{font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
+.card{background:linear-gradient(160deg,#14243a,#0c192a);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}
+.span12{grid-column:span 12}
+.span6{grid-column:span 6}
+.span4{grid-column:span 4}
+.title{font-size:16px;font-weight:750;margin:0 0 12px}
+.pill,.status{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:11px}
+.status{font-weight:800;background:#28354a;color:#d8e5f7}
+.warn{background:#4b3b17;color:#ffdc83}
+.good{background:#103e30;color:#8bf0bd}
+.bad{background:#4a202a;color:#ffabb2}
+.signal{font-size:27px;font-weight:900}
+.metric{font-size:22px;font-weight:800}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+select,input{background:#091626;color:white;border:1px solid var(--line);border-radius:10px;padding:10px;max-width:100%}
+.list{display:grid;gap:9px}
+.item{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.chartbox{height:430px;overflow:hidden;border-radius:12px;background:#0b1726}
+.chartbox iframe{width:100%;height:100%;border:0}
+.notice{border-left:3px solid var(--yellow);padding:10px 12px;background:#30281766;border-radius:8px;color:#f6dfaa;font-size:12px}
+.feature{padding:12px;border-radius:12px;background:#0c1a2b;border:1px solid #23364d}
+.feature b{display:block;margin-bottom:4px}
+.hidden{display:none!important}
+.toggle{display:flex;align-items:center;gap:8px}
+.toggle input{accent-color:var(--green);width:18px;height:18px}
+.footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 0}
+a{color:#8fc2ff}
+@media(max-width:760px){
+.span6,.span4{grid-column:span 12}
+.wrap{padding:12px}
+.chartbox{height:360px}
+}
 </style>
 </head>
 <body>
-<header>
-<h1>SAMTECH FX369 PRO</h1>
-<p>ADVANCED FOREX ANALYSIS SYSTEM</p>
-<p>Smart Analysis • Better Decisions • Risk Control</p>
+<main class="wrap">
+
+<header class="top">
+<div class="brand">
+<div class="logo">369</div>
+<div>
+<h1>SAMTECH FX369</h1>
+<div class="sub">FOREX INTELLIGENCE • SIMPLE DECISIONS</div>
+</div>
+</div>
+<div class="row">
+<span class="pill">Dashboard</span>
+<span class="status warn" id="connectionStatus">DATA FEED NOT CONNECTED</span>
+</div>
 </header>
 
-<main>
-<div class="card">
-<h2>🌍 MARKET SELECTION</h2>
-<select id="pair" onchange="updateMarket()">
-<option value="FX:EURUSD">EUR/USD</option>
-<option value="FX:GBPUSD">GBP/USD</option>
-<option value="FX:USDJPY">USD/JPY</option>
-<option value="FX:AUDUSD">AUD/USD</option>
-<option value="FX:USDCAD">USD/CAD</option>
-<option value="FX:USDCHF">USD/CHF</option>
-<option value="FX:NZDUSD">NZD/USD</option>
-<option value="FX:EURJPY">EUR/JPY</option>
-<option value="FX:GBPJPY">GBP/JPY</option>
+<section class="grid">
+
+<div class="card span12">
+<div class="row">
+<div>
+<div class="small">WELCOME TO YOUR TRADING COMMAND CENTRE</div>
+<div class="title" style="font-size:21px;margin:4px 0">Think like an analyst. Trade with a plan.</div>
+<div class="muted">Clear market information, explained in everyday language.</div>
+</div>
+<button class="primary" id="behindBtn">⚙ BEHIND THE SCENES</button>
+</div>
+</div>
+
+<div class="card span4">
+<div class="small">CURRENT SIGNAL</div>
+<div class="signal" id="signalText">WAITING</div>
+<span class="status warn" id="signalStatus">NO VERIFIED SIGNAL</span>
+<p class="muted" id="signalExplanation">
+Connect a verified market-data and signal service before relying on a trading suggestion.
+</p>
+<div class="notice">No live BUY or SELL recommendation is being generated by this website yet.</div>
+</div>
+
+<div class="card span4">
+<div class="small">SELECT MARKET</div>
+<div class="controls" style="margin:9px 0">
+<select id="symbol">
+<option value="OANDA:EURUSD">EUR/USD</option>
+<option value="OANDA:GBPUSD">GBP/USD</option>
+<option value="OANDA:USDJPY">USD/JPY</option>
+<option value="OANDA:AUDUSD">AUD/USD</option>
+<option value="OANDA:USDCAD">USD/CAD</option>
+<option value="OANDA:USDCHF">USD/CHF</option>
+<option value="OANDA:NZDUSD">NZD/USD</option>
+<option value="OANDA:XAUUSD">Gold</option>
 </select>
-
-<select id="tf" onchange="updateMarket()">
-<option value="5">5 Minutes</option>
-<option value="15" selected>15 Minutes</option>
-<option value="30">30 Minutes</option>
-<option value="60">1 Hour</option>
-<option value="240">4 Hours</option>
-<option value="D">Daily</option>
-<option value="W">Weekly</option>
+<select id="interval">
+<option value="15">M15</option>
+<option value="60" selected>H1</option>
+<option value="240">H4</option>
+<option value="D">D1</option>
+<option value="5">M5</option>
 </select>
+<button id="loadChart">Load chart</button>
+</div>
+<div class="small">Chart provider: TradingView widget. Availability depends on the provider.</div>
 </div>
 
-<div class="card">
-<h2>📈 LIVE TRADINGVIEW CHART</h2>
-<div id="chart"></div>
-<p class="small">Live chart supplied by TradingView. Internet connection required.</p>
-</div>
-
-<div class="card">
-<h2>🤖 TECHNICAL ANALYSIS</h2>
-<div id="technical"></div>
-<p class="small">TradingView technical summary. Indicator ratings are not guaranteed trading signals.</p>
-</div>
-
-<div class="card">
-<h2>🚦 FX369 MARKET SIGNAL</h2>
-<div class="signal">
-<h3 id="market">EUR/USD</h3>
-<h1 id="signal" class="yellow">WAIT 🟡</h1>
-<p id="signalInfo">Review technical indicators before trading.</p>
-<p class="small">This signal is a technical-rating guide, not an independently verified prediction.</p>
+<div class="card span4">
+<div class="small">SIGNAL TRANSPARENCY</div>
+<div class="metric">Every signal explained</div>
+<div class="list" style="margin-top:10px">
+<div class="item"><span>Reasons supporting</span><b>Required</b></div>
+<div class="item"><span>Reasons against</span><b>Required</b></div>
+<div class="item"><span>Risk and invalidation</span><b>Required</b></div>
 </div>
 </div>
 
-<div class="card">
-<h2>📊 SUPPORT & RESISTANCE</h2>
+<div class="card span12">
+<div class="row">
+<h2 class="title">Live chart</h2>
+<span class="small">Embedded chart • Not an execution terminal</span>
+</div>
+<div class="chartbox" id="chart">
+<iframe title="TradingView chart"
+src="https://www.tradingview.com/widgetembed/?symbol=OANDA%3AEURUSD&interval=60&theme=dark&style=1&locale=en&toolbar_bg=%23101d2e&allow_symbol_change=true"
+loading="lazy" allowfullscreen></iframe>
+</div>
+</div>
+
+<div class="card span6">
+<h2 class="title">Why FX369 made this suggestion</h2>
+<div class="notice">This section will populate when a tested signal engine is connected.</div>
+<div class="list" style="margin-top:10px">
+<div class="item"><span>✓ Supporting evidence</span><b class="muted">Awaiting data</b></div>
+<div class="item"><span>! Conflicting evidence</span><b class="muted">Awaiting data</b></div>
+<div class="item"><span>Entry confirmation</span><b class="muted">Awaiting data</b></div>
+<div class="item"><span>What cancels the signal?</span><b class="muted">Awaiting data</b></div>
+</div>
+</div>
+
+<div class="card span6">
+<h2 class="title">Why NOT to trade?</h2>
+<div class="list">
+<div class="item"><span>Unclear market direction</span><span class="status warn">Check</span></div>
+<div class="item"><span>High-impact news nearby</span><span class="status warn">Check</span></div>
+<div class="item"><span>Indicators disagree</span><span class="status warn">Check</span></div>
+<div class="item"><span>Stop-loss cannot be placed sensibly</span><span class="status warn">Check</span></div>
+<div class="item"><span>Risk exceeds your limit</span><span class="status warn">Check</span></div>
+</div>
+<p class="small">Safety checks awaiting connected data.</p>
+</div>
+
+<!-- BEHIND THE SCENES -->
+<div class="card span12 hidden" id="behindPanel">
+<div class="row">
+<h2 class="title">Behind the Scenes — Advanced Intelligence</h2>
+<button class="ghost" id="closeBehind">Close ✕</button>
+</div>
+
 <div class="grid">
-<div class="metric"><strong>Resistance 2</strong><span id="r2">Awaiting data</span></div>
-<div class="metric"><strong>Resistance 1</strong><span id="r1">Awaiting data</span></div>
-<div class="metric"><strong>Pivot Point</strong><span id="pivot">Awaiting data</span></div>
-<div class="metric"><strong>Support 1</strong><span id="s1">Awaiting data</span></div>
-<div class="metric"><strong>Support 2</strong><span id="s2">Awaiting data</span></div>
-</div>
-<p class="small">These levels are calculated from the previous completed daily candle once market data is connected.</p>
+
+<div class="feature span4">
+<b>📈 Multi-timeframe analysis</b>
+<span class="small">M5, M15, H1, H4 and D1. Compare trend agreement.</span>
+<p class="status warn">Awaiting live data</p>
 </div>
 
-<div class="card">
-<h2>📐 FIBONACCI RETRACEMENT</h2>
-<div class="grid">
-<div class="metric"><strong>23.6%</strong><span id="fib236">Awaiting data</span></div>
-<div class="metric"><strong>38.2%</strong><span id="fib382">Awaiting data</span></div>
-<div class="metric"><strong>50%</strong><span id="fib50">Awaiting data</span></div>
-<div class="metric"><strong>61.8%</strong><span id="fib618">Awaiting data</span></div>
-<div class="metric"><strong>78.6%</strong><span id="fib786">Awaiting data</span></div>
-</div>
-<p class="small">Fibonacci levels require a selected swing high and swing low. Connect price data and swing detection to calculate them automatically.</p>
+<div class="feature span4">
+<b>🧭 Market structure and liquidity</b>
+<span class="small">Swing highs/lows, liquidity sweeps and false breakouts.</span>
+<p class="status warn">Awaiting live data</p>
 </div>
 
-<div class="card">
-<h2>📚 INDICATOR CHECKLIST</h2>
-<div class="grid">
-<div class="metric"><strong>RSI (14)</strong><span>Momentum / overbought / oversold</span></div>
-<div class="metric"><strong>MACD</strong><span>Trend momentum and crossovers</span></div>
-<div class="metric"><strong>EMA 20</strong><span>Short-term trend</span></div>
-<div class="metric"><strong>EMA 50</strong><span>Medium-term trend</span></div>
-<div class="metric"><strong>EMA 100</strong><span>Trend direction</span></div>
-<div class="metric"><strong>EMA 200</strong><span>Long-term trend</span></div>
-<div class="metric"><strong>Bollinger Bands</strong><span>Volatility and price extremes</span></div>
-<div class="metric"><strong>ATR</strong><span>Market volatility</span></div>
+<div class="feature span4">
+<b>📊 Technical indicators</b>
+<span class="small">RSI, MACD, EMA 50/200, ATR, Fibonacci and candlestick patterns.</span>
+<p class="status warn">Awaiting live data</p>
+</div>
+
+<div class="feature span4">
+<b>📰 News protection</b>
+<span class="small">Economic calendar, event importance and volatility warnings.</span>
+<p class="status warn">News feed not connected</p>
+</div>
+
+<div class="feature span4">
+<b>💱 Currency strength</b>
+<span class="small">Compare relative strength across major currencies.</span>
+<p class="status warn">Awaiting live data</p>
+</div>
+
+<div class="feature span4">
+<b>🌍 Trading sessions</b>
+<span class="small">Tokyo, London, New York and overlaps.</span>
+<p class="status good">Device clock available</p>
+</div>
+
+<div class="feature span4">
+<b>🛡 Capital protection</b>
+<span class="small">Risk limits, daily loss limits and emergency stop.</span>
+<p class="status warn">Calculator only</p>
+</div>
+
+<div class="feature span4">
+<b>🧪 Backtesting laboratory</b>
+<span class="small">Historical testing, spread and slippage assumptions.</span>
+<p class="status warn">Testing engine not connected</p>
+</div>
+
+<div class="feature span4">
+<b>🤖 Exness integration</b>
+<span class="small">Secure broker connection, demo orders and trade controls.</span>
+<p class="status warn">Not connected</p>
+</div>
+
 </div>
 </div>
 
-<div class="card">
-<h2>🕯️ PRICE ACTION ANALYSIS</h2>
-<div class="grid">
-<div class="metric"><strong>Candlestick Patterns</strong><span>Engulfing, Doji, Pin Bar</span></div>
-<div class="metric"><strong>Market Structure</strong><span>HH, HL, LH, LL</span></div>
-<div class="metric"><strong>BOS / CHoCH</strong><span>Structure breaks and changes</span></div>
-<div class="metric"><strong>Liquidity</strong><span>Sweeps and stop-hunt zones</span></div>
-<div class="metric"><strong>Trend</strong><span>Bullish / Bearish / Sideways</span></div>
-<div class="metric"><strong>Volume</strong><span>Tick-volume confirmation where available</span></div>
+<div class="card span6">
+<h2 class="title">Trade risk calculator</h2>
+<div class="small">Planning tool only. It does not place trades.</div>
+<div class="controls" style="margin:12px 0">
+<label class="small">Account balance<br>
+<input id="balance" type="number" min="0" value="1000">
+</label>
+<label class="small">Risk per trade (%)<br>
+<input id="risk" type="number" min="0.1" max="5" step="0.1" value="1">
+</label>
 </div>
-<p class="small">These are analysis categories, not detected live patterns yet. Automated pattern detection requires historical candle data.</p>
-</div>
-
-<div class="card">
-<h2>🎯 TRADE PLANNING</h2>
-<div class="grid">
-<div class="metric"><strong>Entry</strong><span>Confirm setup first</span></div>
-<div class="metric"><strong>Stop Loss</strong><span>Beyond invalidation level</span></div>
-<div class="metric"><strong>Take Profit 1</strong><span>First target</span></div>
-<div class="metric"><strong>Take Profit 2</strong><span>Second target</span></div>
-</div>
-<p class="small">Do not use these labels as actual calculated trade prices. Risk and reward calculations require connected market data and a confirmed setup.</p>
+<div id="riskAmount" style="font-size:19px;font-weight:800;color:var(--green)">Risk amount: 10.00</div>
+<p class="small">Actual lot size also requires instrument and stop-loss specifications.</p>
 </div>
 
-<div class="card">
-<h2>🛡️ RISK MANAGEMENT</h2>
-<p>✔ Always use stop loss.</p>
-<p>✔ Avoid overtrading.</p>
-<p>✔ Check higher timeframes.</p>
-<p>✔ Protect your capital.</p>
-<p>✔ Avoid trading during major news without a plan.</p>
+<div class="card span6">
+<h2 class="title">Phone alert preferences</h2>
+<div class="list">
+<label class="toggle"><input type="checkbox" checked> BUY alerts</label>
+<label class="toggle"><input type="checkbox" checked> SELL alerts</label>
+<label class="toggle"><input type="checkbox" checked> STRONG alerts</label>
+<label class="toggle"><input type="checkbox" checked> WAIT alerts</label>
 </div>
-</main>
+<button id="enableAlerts" style="margin-top:12px">Enable browser notifications</button>
+<p class="small" id="alertMessage">Background push delivery needs a push server and service worker.</p>
+</div>
 
-<footer>
-<h3>SAMTECH FX369 PRO</h3>
-<p>Forex Market Analysis Platform</p>
-<p>Powered by TradingView Charts</p>
-<p>© 2026 SAMTECH FX369</p>
+<div class="card span6">
+<h2 class="title">Exness connection</h2>
+<div class="row">
+<b>Preferred broker</b>
+<span class="status warn">Not connected</span>
+</div>
+<p class="muted">A secure backend or supported MT5 Expert Advisor is needed. Never place Exness passwords or API secrets in this website.</p>
+<div class="small">Demo account first. Verify signals and risk controls before considering live trading.</div>
+</div>
+
+<div class="card span6">
+<h2 class="title">Signal history and performance</h2>
+<div class="row">
+<span class="metric">—</span>
+<span class="metric">—</span>
+<span class="metric">—</span>
+</div>
+<div class="row small">
+<span>Verified win rate</span>
+<span>Closed trades</span>
+<span>Max drawdown</span>
+</div>
+<p class="small">Figures will appear only after actual signals and outcomes are recorded.</p>
+</div>
+
+</section>
+
+<footer class="footer">
+SAMTECH FX369 • Forex trading involves substantial risk. Test on demo first.
 </footer>
 
+</main>
+
 <script>
-const names={
-"FX:EURUSD":"EUR/USD","FX:GBPUSD":"GBP/USD",
-"FX:USDJPY":"USD/JPY","FX:AUDUSD":"AUD/USD",
-"FX:USDCAD":"USD/CAD","FX:USDCHF":"USD/CHF",
-"FX:NZDUSD":"NZD/USD","FX:EURJPY":"EUR/JPY",
-"FX:GBPJPY":"GBP/JPY"
-};
+(function(){
 
-function widget(id,file,config){
-const el=document.getElementById(id);
-el.innerHTML="";
-const wrap=document.createElement("div");
-wrap.style.width="100%";
-wrap.style.height="100%";
-const inner=document.createElement("div");
-inner.className="tradingview-widget-container__widget";
-inner.style.height="100%";
-const script=document.createElement("script");
-script.src="https://s3.tradingview.com/external-embedding/embed-widget-"+file+".js";
-script.async=true;
-script.innerHTML=JSON.stringify(config);
-wrap.appendChild(inner);
-wrap.appendChild(script);
-el.appendChild(wrap);
-}
+const $=id=>document.getElementById(id);
 
-function updateMarket(){
-const pair=document.getElementById("pair").value;
-const tf=document.getElementById("tf").value;
-document.getElementById("market").textContent=names[pair];
-
-document.getElementById("signal").textContent="WAIT 🟡";
-document.getElementById("signal").className="yellow";
-document.getElementById("signalInfo").textContent=
-"Check the technical analysis panel for current market ratings.";
-
-widget("chart","advanced-chart",{
-autosize:true,symbol:pair,interval:tf,
-timezone:"Africa/Nairobi",theme:"dark",style:"1",
-locale:"en",allow_symbol_change:true,
-hide_side_toolbar:false,details:true,
-calendar:false,support_host:"https://www.tradingview.com"
+$('behindBtn').addEventListener('click',()=>{
+$('behindPanel').classList.remove('hidden');
+$('behindPanel').scrollIntoView({behavior:'smooth',block:'start'});
 });
 
-widget("technical","technical-analysis",{
-interval:"1h",width:"100%",height:"100%",
-isTransparent:true,symbol:pair,
-showIntervalTabs:true,displayMode:"single",
-colorTheme:"dark",locale:"en"
+$('closeBehind').addEventListener('click',()=>{
+$('behindPanel').classList.add('hidden');
+$('behindBtn').focus();
 });
+
+function chartUrl(){
+const s=$('symbol').value;
+const i=$('interval').value;
+return 'https://www.tradingview.com/widgetembed/?symbol='+
+encodeURIComponent(s)+'&interval='+encodeURIComponent(i)+
+'&theme=dark&style=1&locale=en&allow_symbol_change=true';
 }
 
-updateMarket();
+$('loadChart').addEventListener('click',()=>{
+$('chart').innerHTML='';
+const f=document.createElement('iframe');
+f.title='TradingView chart';
+f.loading='lazy';
+f.allowFullscreen=true;
+f.src=chartUrl();
+$('chart').appendChild(f);
+});
+
+function calc(){
+const b=Math.max(0,Number($('balance').value)||0);
+const r=Math.min(5,Math.max(0,Number($('risk').value)||0));
+$('riskAmount').textContent=
+'Risk amount: '+(b*r/100).toFixed(2)+' (account currency)';
+}
+
+$('balance').addEventListener('input',calc);
+$('risk').addEventListener('input',calc);
+calc();
+
+$('enableAlerts').addEventListener('click',async()=>{
+if(!('Notification'in window)){
+$('alertMessage').textContent='This browser does not support web notifications.';
+return;
+}
+try{
+const p=await Notification.requestPermission();
+$('alertMessage').textContent=
+p==='granted'
+?'Permission granted. Actual signal delivery still needs a connected push service.'
+:'Notification permission: '+p;
+}catch(e){
+$('alertMessage').textContent='Could not request permission.';
+}
+});
+
+})();
 </script>
 </body>
-  </html>
+</html>
+
 
