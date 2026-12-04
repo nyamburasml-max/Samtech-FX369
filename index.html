@@ -1,369 +1,528 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#07111f">
 <title>SAMTECH FX369 | Forex Intelligence</title>
+
 <style>
-:root {
---bg:#07111f;--panel:#101d2e;--line:#263850;
---text:#edf4ff;--muted:#9db0c8;
---green:#20c77a;--red:#ff5d68;--yellow:#f4c34f;
---blue:#63a8ff;--radius:16px
+:root{
+--bg:#07111f;
+--panel:#101d2e;
+--panel2:#14243a;
+--line:#263850;
+--text:#edf4ff;
+--muted:#91a5c0;
+--green:#00d69a;
+--red:#ff536b;
+--gold:#f5bd4f;
+--blue:#4da3ff;
 }
 *{box-sizing:border-box}
 body{
-margin:0;background:radial-gradient(ellipse at top,#122944,#07111f 65%);
-color:var(--text);font:15px/1.5 system-ui,Arial,sans-serif
+margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,sans-serif;
 }
-button,input,select{font:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:#1a2c43;color:var(--text);padding:10px 13px;border-radius:10px;font-weight:650}
-button.primary{background:var(--green);color:#041b12;border-color:var(--green)}
-button.ghost{background:transparent}
-.wrap{max-width:1180px;margin:auto;padding:16px}
-.top,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.top{padding:10px 0 20px}
-.brand{display:flex;align-items:center;gap:12px}
-.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#1cc982,#2475db);display:grid;place-items:center;font-weight:900;color:#04111d}
-h1{font-size:20px;margin:0}
-.sub,.small,.muted{color:var(--muted)}
-.sub,.small{font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}
-.card{background:linear-gradient(160deg,#14243a,#0c192a);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}
-.span12{grid-column:span 12}
-.span6{grid-column:span 6}
-.span4{grid-column:span 4}
-.title{font-size:16px;font-weight:750;margin:0 0 12px}
-.pill,.status{border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:11px}
-.status{font-weight:800;background:#28354a;color:#d8e5f7}
-.warn{background:#4b3b17;color:#ffdc83}
-.good{background:#103e30;color:#8bf0bd}
-.bad{background:#4a202a;color:#ffabb2}
-.signal{font-size:27px;font-weight:900}
-.metric{font-size:22px;font-weight:800}
-.controls{display:flex;gap:8px;flex-wrap:wrap}
-select,input{background:#091626;color:white;border:1px solid var(--line);border-radius:10px;padding:10px;max-width:100%}
-.list{display:grid;gap:9px}
-.item{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border:0}
-.chartbox{height:430px;overflow:hidden;border-radius:12px;background:#0b1726}
-.chartbox iframe{width:100%;height:100%;border:0}
-.notice{border-left:3px solid var(--yellow);padding:10px 12px;background:#30281766;border-radius:8px;color:#f6dfaa;font-size:12px}
-.feature{padding:12px;border-radius:12px;background:#0c1a2b;border:1px solid #23364d}
-.feature b{display:block;margin-bottom:4px}
-.hidden{display:none!important}
-.toggle{display:flex;align-items:center;gap:8px}
-.toggle input{accent-color:var(--green);width:18px;height:18px}
-.footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 0}
-a{color:#8fc2ff}
-@media(max-width:760px){
-.span6,.span4{grid-column:span 12}
-.wrap{padding:12px}
-.chartbox{height:360px}
+header{
+padding:18px 15px;
+background:#0c192a;
+border-bottom:1px solid var(--line);
+position:sticky;top:0;z-index:5;
 }
+.logo{font-size:22px;font-weight:900;color:var(--green)}
+.sub{font-size:11px;color:var(--muted);margin-top:5px}
+.container{padding:13px;max-width:1100px;margin:auto}
+h2{font-size:17px;margin:18px 0 10px}
+h3{font-size:14px;margin:0 0 10px}
+.card{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:12px;
+padding:13px;margin-bottom:12px;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+}
+.metric{font-size:11px;color:var(--muted)}
+.value{font-size:19px;font-weight:bold;margin-top:7px}
+select,input{
+background:#091626;color:white;border:1px solid var(--line);
+padding:12px;border-radius:8px;width:100%;font-size:14px;
+}
+button{
+border:0;border-radius:8px;padding:12px;
+font-weight:bold;cursor:pointer;
+}
+.green{background:var(--green);color:#04140f}
+.blue{background:var(--blue);color:#061425}
+.gold{background:var(--gold);color:#211600}
+.red{background:var(--red);color:white}
+button:active{opacity:.75}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.pair{
+padding:11px;background:var(--panel2);
+border:1px solid var(--line);border-radius:8px;
+cursor:pointer;font-size:13px;text-align:center;
+}
+.pair.active{border-color:var(--green);color:var(--green)}
+.chart{
+width:100%;height:430px;border:0;border-radius:8px;
+}
+.widget{width:100%;min-height:300px}
+.status{color:var(--green);font-size:12px}
+.warning{color:var(--gold);font-size:12px;line-height:1.6}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
+ul{padding-left:18px;line-height:1.8;font-size:13px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:11px}
+.hidden{display:none}
 </style>
 </head>
-<body>
-<main class="wrap">
 
-<header class="top">
-<div class="brand">
-<div class="logo">369</div>
-<div>
-<h1>SAMTECH FX369</h1>
-<div class="sub">FOREX INTELLIGENCE • SIMPLE DECISIONS</div>
-</div>
-</div>
-<div class="row">
-<span class="pill">Dashboard</span>
-<span class="status warn" id="connectionStatus">DATA FEED NOT CONNECTED</span>
-</div>
+<body>
+
+<header>
+ <div class="logo">SAMTECH FX369</div>
+ <div class="sub">FOREX INTELLIGENCE • MARKET ANALYSIS • RISK MANAGEMENT</div>
 </header>
 
-<section class="grid">
+<div class="container">
 
-<div class="card span12">
-<div class="row">
-<div>
-<div class="small">WELCOME TO YOUR TRADING COMMAND CENTRE</div>
-<div class="title" style="font-size:21px;margin:4px 0">Think like an analyst. Trade with a plan.</div>
-<div class="muted">Clear market information, explained in everyday language.</div>
-</div>
-<button class="primary" id="behindBtn">⚙ BEHIND THE SCENES</button>
-</div>
-</div>
-
-<div class="card span4">
-<div class="small">CURRENT SIGNAL</div>
-<div class="signal" id="signalText">WAITING</div>
-<span class="status warn" id="signalStatus">NO VERIFIED SIGNAL</span>
-<p class="muted" id="signalExplanation">
-Connect a verified market-data and signal service before relying on a trading suggestion.
-</p>
-<div class="notice">No live BUY or SELL recommendation is being generated by this website yet.</div>
+<div class="card">
+ <div class="row">
+  <div>
+   <div class="metric">PLATFORM STATUS</div>
+   <div class="status">● SYSTEM ONLINE</div>
+  </div>
+  <div>
+   <div class="metric">LOCAL TIME (EAT)</div>
+   <div class="value" id="clock">--:--:--</div>
+  </div>
+ </div>
+ <p class="muted">Charts and technical analysis are provided by TradingView. This platform does not execute trades.</p>
 </div>
 
-<div class="card span4">
-<div class="small">SELECT MARKET</div>
-<div class="controls" style="margin:9px 0">
-<select id="symbol">
-<option value="OANDA:EURUSD">EUR/USD</option>
-<option value="OANDA:GBPUSD">GBP/USD</option>
-<option value="OANDA:USDJPY">USD/JPY</option>
-<option value="OANDA:AUDUSD">AUD/USD</option>
-<option value="OANDA:USDCAD">USD/CAD</option>
-<option value="OANDA:USDCHF">USD/CHF</option>
-<option value="OANDA:NZDUSD">NZD/USD</option>
-<option value="OANDA:XAUUSD">Gold</option>
-</select>
-<select id="interval">
-<option value="15">M15</option>
-<option value="60" selected>H1</option>
-<option value="240">H4</option>
-<option value="D">D1</option>
-<option value="5">M5</option>
-</select>
-<button id="loadChart">Load chart</button>
-</div>
-<div class="small">Chart provider: TradingView widget. Availability depends on the provider.</div>
+<h2>1. Currency pair selection</h2>
+<div class="card">
+ <select id="pairSelect"></select>
+ <div class="grid" id="pairButtons" style="margin-top:12px"></div>
 </div>
 
-<div class="card span4">
-<div class="small">SIGNAL TRANSPARENCY</div>
-<div class="metric">Every signal explained</div>
-<div class="list" style="margin-top:10px">
-<div class="item"><span>Reasons supporting</span><b>Required</b></div>
-<div class="item"><span>Reasons against</span><b>Required</b></div>
-<div class="item"><span>Risk and invalidation</span><b>Required</b></div>
-</div>
-</div>
-
-<div class="card span12">
-<div class="row">
-<h2 class="title">Live chart</h2>
-<span class="small">Embedded chart • Not an execution terminal</span>
-</div>
-<div class="chartbox" id="chart">
-<iframe title="TradingView chart"
-src="https://www.tradingview.com/widgetembed/?symbol=OANDA%3AEURUSD&interval=60&theme=dark&style=1&locale=en&toolbar_bg=%23101d2e&allow_symbol_change=true"
-loading="lazy" allowfullscreen></iframe>
-</div>
+<h2>2. Selected market</h2>
+<div class="card">
+ <div class="metric">SELECTED CURRENCY PAIR</div>
+ <div class="value" id="selectedPair">EUR/USD</div>
+ <p class="muted">Select a pair above to change the live chart and technical analysis.</p>
+ <div class="row">
+  <div>
+   <div class="metric">MARKET TYPE</div>
+   <div>Forex</div>
+  </div>
+  <div>
+   <div class="metric">DATA SOURCE</div>
+   <div>TradingView</div>
+  </div>
+ </div>
 </div>
 
-<div class="card span6">
-<h2 class="title">Why FX369 made this suggestion</h2>
-<div class="notice">This section will populate when a tested signal engine is connected.</div>
-<div class="list" style="margin-top:10px">
-<div class="item"><span>✓ Supporting evidence</span><b class="muted">Awaiting data</b></div>
-<div class="item"><span>! Conflicting evidence</span><b class="muted">Awaiting data</b></div>
-<div class="item"><span>Entry confirmation</span><b class="muted">Awaiting data</b></div>
-<div class="item"><span>What cancels the signal?</span><b class="muted">Awaiting data</b></div>
-</div>
-</div>
-
-<div class="card span6">
-<h2 class="title">Why NOT to trade?</h2>
-<div class="list">
-<div class="item"><span>Unclear market direction</span><span class="status warn">Check</span></div>
-<div class="item"><span>High-impact news nearby</span><span class="status warn">Check</span></div>
-<div class="item"><span>Indicators disagree</span><span class="status warn">Check</span></div>
-<div class="item"><span>Stop-loss cannot be placed sensibly</span><span class="status warn">Check</span></div>
-<div class="item"><span>Risk exceeds your limit</span><span class="status warn">Check</span></div>
-</div>
-<p class="small">Safety checks awaiting connected data.</p>
+<h2>3. Live TradingView chart</h2>
+<div class="card">
+ <div class="row">
+  <button class="blue" onclick="changeTimeframe('5')">5M</button>
+  <button class="blue" onclick="changeTimeframe('15')">15M</button>
+  <button class="blue" onclick="changeTimeframe('60')">1H</button>
+  <button class="blue" onclick="changeTimeframe('240')">4H</button>
+  <button class="blue" onclick="changeTimeframe('D')">1D</button>
+ </div>
+ <div id="chartContainer" style="margin-top:12px">
+  <div id="tradingview_chart" style="height:430px"></div>
+ </div>
+ <p class="muted">Live chart availability depends on TradingView's data feeds and permissions.</p>
 </div>
 
-<!-- BEHIND THE SCENES -->
-<div class="card span12 hidden" id="behindPanel">
-<div class="row">
-<h2 class="title">Behind the Scenes — Advanced Intelligence</h2>
-<button class="ghost" id="closeBehind">Close ✕</button>
+<h2>4. Technical analysis and trading suggestions</h2>
+<div class="card">
+ <h3>TradingView technical analysis</h3>
+ <div id="technicalContainer" style="min-height:350px">
+  <div id="technicalWidget"></div>
+ </div>
+ <p class="muted">
+ Review the technical summary, oscillators and moving averages.
+ Confirm the signal using multiple timeframes before considering a trade.
+ </p>
 </div>
 
-<div class="grid">
-
-<div class="feature span4">
-<b>📈 Multi-timeframe analysis</b>
-<span class="small">M5, M15, H1, H4 and D1. Compare trend agreement.</span>
-<p class="status warn">Awaiting live data</p>
+<div class="card">
+ <h3>Why BUY?</h3>
+ <ul>
+  <li>Look for bullish moving-average alignment.</li>
+  <li>Confirm higher highs and higher lows.</li>
+  <li>Look for RSI strength without extreme overbought conditions.</li>
+  <li>Confirm a support bounce or bullish breakout.</li>
+ </ul>
+ <h3>Why SELL?</h3>
+ <ul>
+  <li>Look for bearish moving-average alignment.</li>
+  <li>Confirm lower highs and lower lows.</li>
+  <li>Look for RSI weakness.</li>
+  <li>Confirm resistance rejection or a bearish breakout.</li>
+ </ul>
+ <h3>Why NOT to trade?</h3>
+ <ul>
+  <li>Conflicting signals between timeframes.</li>
+  <li>Price trapped in a narrow sideways range.</li>
+  <li>Major economic announcements approaching.</li>
+  <li>Unfavourable risk-to-reward ratio.</li>
+  <li>Unclear support and resistance levels.</li>
+ </ul>
+ <p class="warning">These are analysis rules, not automatically generated live BUY or SELL recommendations.</p>
 </div>
 
-<div class="feature span4">
-<b>🧭 Market structure and liquidity</b>
-<span class="small">Swing highs/lows, liquidity sweeps and false breakouts.</span>
-<p class="status warn">Awaiting live data</p>
+<h2>5. Multi-timeframe analysis</h2>
+<div class="card">
+ <div class="grid">
+  <div class="pair">5 MINUTES<br><span class="muted">Entry timing</span></div>
+  <div class="pair">15 MINUTES<br><span class="muted">Short-term trend</span></div>
+  <div class="pair">1 HOUR<br><span class="muted">Trend confirmation</span></div>
+  <div class="pair">4 HOURS<br><span class="muted">Major direction</span></div>
+  <div class="pair">DAILY<br><span class="muted">Overall trend</span></div>
+  <div class="pair">WEEKLY<br><span class="muted">Long-term direction</span></div>
+ </div>
+ <p class="muted">Use the chart timeframe buttons to inspect each timeframe.</p>
 </div>
 
-<div class="feature span4">
-<b>📊 Technical indicators</b>
-<span class="small">RSI, MACD, EMA 50/200, ATR, Fibonacci and candlestick patterns.</span>
-<p class="status warn">Awaiting live data</p>
+<h2>6. Economic calendar</h2>
+<div class="card">
+ <div id="calendarWidget"></div>
+ <p class="muted">Check high-impact news for both currencies before entering a position.</p>
 </div>
 
-<div class="feature span4">
-<b>📰 News protection</b>
-<span class="small">Economic calendar, event importance and volatility warnings.</span>
-<p class="status warn">News feed not connected</p>
+<h2>7. Currency strength watchlist</h2>
+<div class="card">
+ <div id="marketWidget"></div>
+ <p class="muted">Use the TradingView market overview to compare available currency-related instruments. This is not a calculated live currency-strength ranking.</p>
 </div>
 
-<div class="feature span4">
-<b>💱 Currency strength</b>
-<span class="small">Compare relative strength across major currencies.</span>
-<p class="status warn">Awaiting live data</p>
+<h2>8. Trading sessions</h2>
+<div class="card">
+ <div class="grid">
+  <div class="pair">SYDNEY<br><span id="sydney" class="muted"></span></div>
+  <div class="pair">TOKYO<br><span id="tokyo" class="muted"></span></div>
+  <div class="pair">LONDON<br><span id="london" class="muted"></span></div>
+  <div class="pair">NEW YORK<br><span id="newyork" class="muted"></span></div>
+ </div>
+ <p class="muted">Session times are approximate and depend on daylight-saving changes.</p>
 </div>
 
-<div class="feature span4">
-<b>🌍 Trading sessions</b>
-<span class="small">Tokyo, London, New York and overlaps.</span>
-<p class="status good">Device clock available</p>
+<h2>9. Trade planning calculator</h2>
+<div class="card">
+ <label class="metric">ACCOUNT BALANCE ($)</label>
+ <input id="balance" type="number" value="100" min="0">
+ <br><br>
+ <label class="metric">RISK PER TRADE (%)</label>
+ <input id="risk" type="number" value="1" min="0.1" max="5" step="0.1">
+ <br><br>
+ <label class="metric">STOP LOSS DISTANCE (PIPS)</label>
+ <input id="stop" type="number" value="20" min="1">
+ <br><br>
+ <label class="metric">ESTIMATED PIP VALUE PER LOT ($)</label>
+ <input id="pipvalue" type="number" value="10" min="0.01">
+ <br><br>
+ <button class="green" onclick="calculateRisk()">CALCULATE RISK</button>
+ <div class="grid" style="margin-top:15px">
+  <div class="pair">
+   <div class="metric">MAXIMUM RISK</div>
+   <div class="value" id="riskAmount">$1.00</div>
+  </div>
+  <div class="pair">
+   <div class="metric">ESTIMATED LOT SIZE</div>
+   <div class="value" id="lotSize">0.005</div>
+  </div>
+ </div>
+ <p class="muted">Pip value varies by pair, account currency and exchange rate. Verify contract specifications with your broker.</p>
 </div>
 
-<div class="feature span4">
-<b>🛡 Capital protection</b>
-<span class="small">Risk limits, daily loss limits and emergency stop.</span>
-<p class="status warn">Calculator only</p>
+<h2>10. Entry and exit planning</h2>
+<div class="card">
+ <label class="metric">ENTRY PRICE</label>
+ <input id="entry" type="number" step="any" placeholder="Enter planned entry">
+ <br><br>
+ <label class="metric">STOP LOSS</label>
+ <input id="sl" type="number" step="any" placeholder="Enter stop loss">
+ <br><br>
+ <label class="metric">TAKE PROFIT</label>
+ <input id="tp" type="number" step="any" placeholder="Enter take profit">
+ <br><br>
+ <button class="green" onclick="calculateRR()">CALCULATE RISK / REWARD</button>
+ <div class="value" id="rrResult">Risk/reward: --</div>
 </div>
 
-<div class="feature span4">
-<b>🧪 Backtesting laboratory</b>
-<span class="small">Historical testing, spread and slippage assumptions.</span>
-<p class="status warn">Testing engine not connected</p>
+<h2>11. Phone notifications</h2>
+<div class="card">
+ <p class="muted">Request permission for browser notifications.</p>
+ <button class="green" onclick="enableNotifications()">ENABLE NOTIFICATIONS</button>
+ <br><br>
+ <button class="blue" onclick="testNotification()">TEST NOTIFICATION</button>
+ <p id="notificationStatus" class="muted">Notifications not yet enabled.</p>
+ <p class="warning">Notifications from this page are not guaranteed when the browser is closed or your phone is offline. Automatic live trading alerts require a connected alert service.</p>
 </div>
 
-<div class="feature span4">
-<b>🤖 Exness integration</b>
-<span class="small">Secure broker connection, demo orders and trade controls.</span>
-<p class="status warn">Not connected</p>
+<h2>12. Capital protection</h2>
+<div class="card">
+ <ul>
+  <li>Risk only a small percentage of your account per trade.</li>
+  <li>Always use a stop loss.</li>
+  <li>Avoid revenge trading.</li>
+  <li>Avoid opening too many correlated positions.</li>
+  <li>Stop trading after reaching your daily loss limit.</li>
+  <li>Never risk money you cannot afford to lose.</li>
+ </ul>
+</div>
+
+<div class="card">
+ <h3>Important platform limitations</h3>
+ <p class="muted">
+ SAMTECH FX369 currently provides TradingView chart and analysis integrations, educational trading rules and planning tools. It is not connected to your Exness account, does not read private broker data, and cannot automatically execute trades. Automated backtesting and live signal generation require additional market-data and calculation integrations.
+ </p>
 </div>
 
 </div>
-</div>
 
-<div class="card span6">
-<h2 class="title">Trade risk calculator</h2>
-<div class="small">Planning tool only. It does not place trades.</div>
-<div class="controls" style="margin:12px 0">
-<label class="small">Account balance<br>
-<input id="balance" type="number" min="0" value="1000">
-</label>
-<label class="small">Risk per trade (%)<br>
-<input id="risk" type="number" min="0.1" max="5" step="0.1" value="1">
-</label>
-</div>
-<div id="riskAmount" style="font-size:19px;font-weight:800;color:var(--green)">Risk amount: 10.00</div>
-<p class="small">Actual lot size also requires instrument and stop-loss specifications.</p>
-</div>
-
-<div class="card span6">
-<h2 class="title">Phone alert preferences</h2>
-<div class="list">
-<label class="toggle"><input type="checkbox" checked> BUY alerts</label>
-<label class="toggle"><input type="checkbox" checked> SELL alerts</label>
-<label class="toggle"><input type="checkbox" checked> STRONG alerts</label>
-<label class="toggle"><input type="checkbox" checked> WAIT alerts</label>
-</div>
-<button id="enableAlerts" style="margin-top:12px">Enable browser notifications</button>
-<p class="small" id="alertMessage">Background push delivery needs a push server and service worker.</p>
-</div>
-
-<div class="card span6">
-<h2 class="title">Exness connection</h2>
-<div class="row">
-<b>Preferred broker</b>
-<span class="status warn">Not connected</span>
-</div>
-<p class="muted">A secure backend or supported MT5 Expert Advisor is needed. Never place Exness passwords or API secrets in this website.</p>
-<div class="small">Demo account first. Verify signals and risk controls before considering live trading.</div>
-</div>
-
-<div class="card span6">
-<h2 class="title">Signal history and performance</h2>
-<div class="row">
-<span class="metric">—</span>
-<span class="metric">—</span>
-<span class="metric">—</span>
-</div>
-<div class="row small">
-<span>Verified win rate</span>
-<span>Closed trades</span>
-<span>Max drawdown</span>
-</div>
-<p class="small">Figures will appear only after actual signals and outcomes are recorded.</p>
-</div>
-
-</section>
-
-<footer class="footer">
-SAMTECH FX369 • Forex trading involves substantial risk. Test on demo first.
+<footer>
+SAMTECH FX369<br>
+FOREX INTELLIGENCE PLATFORM<br>
+Trade carefully. Protect your capital.
 </footer>
 
-</main>
-
 <script>
-(function(){
+const pairs = [
+"EURUSD","GBPUSD","USDJPY","USDCHF","USDCAD",
+"AUDUSD","NZDUSD","EURGBP","EURJPY","EURCHF",
+"EURCAD","EURAUD","EURNZD","GBPJPY","GBPCHF",
+"GBPCAD","GBPAUD","GBPNZD","AUDJPY","AUDCAD",
+"AUDCHF","AUDNZD","NZDJPY","NZDCAD","NZDCHF",
+"CADJPY","CADCHF","CHFJPY",
+"USDMXN","USDZAR","USDTRY","USDKES"
+];
 
-const $=id=>document.getElementById(id);
+let selectedPair = "EURUSD";
+let timeframe = "60";
 
-$('behindBtn').addEventListener('click',()=>{
-$('behindPanel').classList.remove('hidden');
-$('behindPanel').scrollIntoView({behavior:'smooth',block:'start'});
+const select = document.getElementById("pairSelect");
+const buttons = document.getElementById("pairButtons");
+
+pairs.forEach(pair => {
+ let option = document.createElement("option");
+ option.value = pair;
+ option.textContent = pair.slice(0,3)+"/"+pair.slice(3);
+ select.appendChild(option);
+
+ let btn = document.createElement("div");
+ btn.className = "pair";
+ btn.textContent = pair.slice(0,3)+"/"+pair.slice(3);
+ btn.onclick = () => choosePair(pair);
+ btn.dataset.pair = pair;
+ buttons.appendChild(btn);
 });
 
-$('closeBehind').addEventListener('click',()=>{
-$('behindPanel').classList.add('hidden');
-$('behindBtn').focus();
-});
+function choosePair(pair){
+ selectedPair = pair;
+ select.value = pair;
+ document.getElementById("selectedPair").textContent =
+ pair.slice(0,3)+"/"+pair.slice(3);
 
-function chartUrl(){
-const s=$('symbol').value;
-const i=$('interval').value;
-return 'https://www.tradingview.com/widgetembed/?symbol='+
-encodeURIComponent(s)+'&interval='+encodeURIComponent(i)+
-'&theme=dark&style=1&locale=en&allow_symbol_change=true';
+ document.querySelectorAll(".pair[data-pair]").forEach(el=>{
+  el.classList.toggle("active",el.dataset.pair===pair);
+ });
+
+ loadChart();
+ loadTechnical();
 }
 
-$('loadChart').addEventListener('click',()=>{
-$('chart').innerHTML='';
-const f=document.createElement('iframe');
-f.title='TradingView chart';
-f.loading='lazy';
-f.allowFullscreen=true;
-f.src=chartUrl();
-$('chart').appendChild(f);
-});
+select.addEventListener("change",()=>choosePair(select.value));
 
-function calc(){
-const b=Math.max(0,Number($('balance').value)||0);
-const r=Math.min(5,Math.max(0,Number($('risk').value)||0));
-$('riskAmount').textContent=
-'Risk amount: '+(b*r/100).toFixed(2)+' (account currency)';
+function loadChart(){
+ const symbol = "FX:"+selectedPair;
+ document.getElementById("tradingview_chart").innerHTML = "";
+ const script = document.createElement("script");
+ script.src = "https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js";
+ script.async = true;
+ script.innerHTML = JSON.stringify({
+  autosize:true,
+  symbol:symbol,
+  interval:timeframe,
+  timezone:"Africa/Nairobi",
+  theme:"dark",
+  style:"1",
+  locale:"en",
+  allow_symbol_change:true,
+  calendar:false,
+  support_host:"https://www.tradingview.com"
+ });
+ document.getElementById("tradingview_chart").appendChild(script);
 }
 
-$('balance').addEventListener('input',calc);
-$('risk').addEventListener('input',calc);
-calc();
-
-$('enableAlerts').addEventListener('click',async()=>{
-if(!('Notification'in window)){
-$('alertMessage').textContent='This browser does not support web notifications.';
-return;
+function changeTimeframe(tf){
+ timeframe=tf;
+ loadChart();
 }
-try{
-const p=await Notification.requestPermission();
-$('alertMessage').textContent=
-p==='granted'
-?'Permission granted. Actual signal delivery still needs a connected push service.'
-:'Notification permission: '+p;
-}catch(e){
-$('alertMessage').textContent='Could not request permission.';
-}
-});
 
-})();
+function loadTechnical(){
+ const target=document.getElementById("technicalWidget");
+ target.innerHTML="";
+ const script=document.createElement("script");
+ script.src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js";
+ script.async=true;
+ script.innerHTML=JSON.stringify({
+  interval:"1h",
+  width:"100%",
+  isTransparent:true,
+  height:350,
+  symbol:"FX:"+selectedPair,
+  showIntervalTabs:true,
+  displayMode:"single",
+  locale:"en",
+  colorTheme:"dark"
+ });
+ target.appendChild(script);
+}
+
+function loadCalendar(){
+ const target=document.getElementById("calendarWidget");
+ const script=document.createElement("script");
+ script.src="https://s3.tradingview.com/external-embedding/embed-widget-events.js";
+ script.async=true;
+ script.innerHTML=JSON.stringify({
+  colorTheme:"dark",
+  isTransparent:true,
+  width:"100%",
+  height:400,
+  locale:"en",
+  importanceFilter:"0,1",
+  countryFilter:"US,GB,EU,JP,CA,AU,NZ,CH"
+ });
+ target.appendChild(script);
+}
+
+function loadMarket(){
+ const target=document.getElementById("marketWidget");
+ const script=document.createElement("script");
+ script.src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js";
+ script.async=true;
+ script.innerHTML=JSON.stringify({
+  colorTheme:"dark",
+  dateRange:"12M",
+  showChart:true,
+  locale:"en",
+  width:"100%",
+  height:400,
+  isTransparent:true,
+  tabs:[{
+   title:"Forex",
+   symbols:[
+    {s:"FX:EURUSD"},
+    {s:"FX:GBPUSD"},
+    {s:"FX:USDJPY"},
+    {s:"FX:AUDUSD"},
+    {s:"FX:USDCAD"}
+   ]
+  }]
+ });
+ target.appendChild(script);
+}
+
+function calculateRisk(){
+ const balance=Number(document.getElementById("balance").value);
+ const risk=Number(document.getElementById("risk").value);
+ const stop=Number(document.getElementById("stop").value);
+ const pip=Number(document.getElementById("pipvalue").value);
+
+ if(balance<=0 || risk<=0 || risk>5 || stop<=0 || pip<=0){
+  alert("Enter valid positive values. Maximum risk is 5%.");
+  return;
+ }
+ const amount=balance*risk/100;
+ const lots=amount/(stop*pip);
+ document.getElementById("riskAmount").textContent="$"+amount.toFixed(2);
+ document.getElementById("lotSize").textContent=lots.toFixed(3);
+}
+
+function calculateRR(){
+ const entry=Number(document.getElementById("entry").value);
+ const sl=Number(document.getElementById("sl").value);
+ const tp=Number(document.getElementById("tp").value);
+
+ const risk=Math.abs(entry-sl);
+ const reward=Math.abs(tp-entry);
+
+ if(!entry || !sl || !tp || risk===0){
+  alert("Enter valid entry, stop loss and take profit.");
+  return;
+ }
+
+ document.getElementById("rrResult").textContent=
+ "Risk/reward: 1:"+ (reward/risk).toFixed(2);
+}
+
+function enableNotifications(){
+ if(!("Notification" in window)){
+  alert("This browser does not support notifications.");
+  return;
+ }
+ Notification.requestPermission().then(permission=>{
+  document.getElementById("notificationStatus").textContent=
+   permission==="granted" ?
+   "Notifications enabled in this browser." :
+   "Notification permission was not granted.";
+ });
+}
+
+function testNotification(){
+ if(!("Notification" in window) || Notification.permission!=="granted"){
+  alert("Enable notifications first.");
+  return;
+ }
+ new Notification("SAMTECH FX369",{
+  body:"Your notification test was successful."
+ });
+}
+
+function updateClock(){
+ const now=new Date();
+ document.getElementById("clock").textContent=
+ now.toLocaleTimeString("en-GB",{timeZone:"Africa/Nairobi"});
+}
+
+function sessionTime(zone){
+ return new Date().toLocaleTimeString("en-GB",{
+  timeZone:zone,hour:"2-digit",minute:"2-digit"
+ });
+}
+
+function updateSessions(){
+ document.getElementById("sydney").textContent=
+ sessionTime("Australia/Sydney");
+ document.getElementById("tokyo").textContent=
+ sessionTime("Asia/Tokyo");
+ document.getElementById("london").textContent=
+ sessionTime("Europe/London");
+ document.getElementById("newyork").textContent=
+ sessionTime("America/New_York");
+}
+
+choosePair("EURUSD");
+loadCalendar();
+loadMarket();
+updateClock();
+updateSessions();
+setInterval(updateClock,1000);
+setInterval(updateSessions,30000);
 </script>
+
 </body>
-</html>
-
-
+  </html>
+  
