@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>SAMTECH FX369 | Forex Intelligence</title>
+<style>
+:root{--bg:#07111f;--panel:#101d2e;--line:#263850;--text:#edf4ff;--muted:#91a5bd;--green:#20c77a;--red:#ff5d68;--yellow:#f4c34f;--blue:#63a8ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:20px 15px;background:#0c1929;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:23px;letter-spacing:1px}
+header p{color:var(--muted);margin:7px 0 0;font-size:12px}
+main{max-width:1100px;margin:auto;padding:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:13px}
+h2{font-size:16px;margin:0 0 12px}
+h3{font-size:14px;margin:0 0 8px}
+label{display:block;color:var(--muted);font-size:12px;margin:9px 0 5px}
+select,input,button{width:100%;padding:12px;border-radius:8px;border:1px solid var(--line);background:#091626;color:var(--text);font-size:14px}
+button{background:#17375c;border:0;font-weight:bold;cursor:pointer;margin-top:9px}
+button:active{opacity:.8}
+.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.signal{font-size:25px;font-weight:bold;text-align:center;padding:17px;border-radius:10px;background:#263447;color:var(--yellow)}
+.signal.buy{background:#103c2c;color:var(--green)}
+.signal.sell{background:#451e29;color:var(--red)}
+.signal.wait{background:#40371d;color:var(--yellow)}
+.small{font-size:12px;color:var(--muted);line-height:1.6}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.stat{background:#091626;padding:11px;border-radius:8px}
+.stat strong{display:block;font-size:17px;margin-top:5px;overflow-wrap:anywhere}
+#chart{height:440px;width:100%}
+.result{padding:10px;background:#091626;border-radius:8px;margin:7px 0;font-size:13px;line-height:1.5}
+.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--yellow)}
+a{color:var(--blue)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(max-width:480px){#chart{height:350px}.controls{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+<h1>SAMTECH FX369</h1>
+<p>FOREX INTELLIGENCE • MARKET ANALYSIS • CAPITAL PROTECTION</p>
+</header>
+
+<main>
+<section class="panel">
+<h2>Market Selection</h2>
+<div class="controls">
+<div>
+<label>Market category</label>
+<select id="market" onchange="marketChanged()">
+<option value="forex">Forex</option>
+<option value="metals">Precious metals</option>
+<option value="indices">Global indices</option>
+<option value="crypto">Cryptocurrency</option>
+</select>
+</div>
+<div>
+<label>Instrument</label>
+<select id="pair" onchange="updateChart()"></select>
+</div>
+<div>
+<label>Chart timeframe</label>
+<select id="timeframe" onchange="updateChart();analyse()">
+<option value="1">1 minute</option>
+<option value="5" selected>5 minutes</option>
+<option value="15">15 minutes</option>
+<option value="30">30 minutes</option>
+<option value="60">1 hour</option>
+<option value="240">4 hours</option>
+<option value="D">Daily</option>
+<option value="W">Weekly</option>
+</select>
+</div>
+<div>
+<label>Analysis mode</label>
+<select id="mode">
+<option value="balanced">Balanced</option>
+<option value="strict">Strict confirmation</option>
+</select>
+</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Live Market Chart</h2>
+<div id="chart"></div>
+<p class="small">Chart supplied by TradingView. Chart display does not mean SAMTECH has access to the underlying broker account or licensed market-data feed.</p>
+</section>
+
+<section class="panel">
+<h2>FX369 Signal Centre</h2>
+<div id="signal" class="signal wait">WAIT</div>
+<p id="signalSummary" class="small">Select a market and run analysis.</p>
+<div class="statgrid">
+<div class="stat"><span class="small">Latest available price</span><strong id="price">--</strong></div>
+<div class="stat"><span class="small">RSI (14)</span><strong id="rsi">--</strong></div>
+<div class="stat"><span class="small">EMA 20</span><strong id="ema20">--</strong></div>
+<div class="stat"><span class="small">EMA 50</span><strong id="ema50">--</strong></div>
+<div class="stat"><span class="small">MACD direction</span><strong id="macd">--</strong></div>
+<div class="stat"><span class="small">Data status</span><strong id="dataStatus">Not checked</strong></div>
+</div>
+<button onclick="analyse()">RUN MARKET ANALYSIS</button>
+<button onclick="showReasons()">BEHIND THE SCENES — WHY THIS SIGNAL?</button>
+<div id="reasons" style="display:none;margin-top:12px">
+<h3>Signal explanation</h3>
+<div id="reasonContent" class="small">Analysis reasons will appear here.</div>
+</div>
+</section>
+
+<section class="panel">
+<h2>Support & Resistance</h2>
+<div class="statgrid">
+<div class="stat"><span class="small">Recent support</span><strong id="support">--</strong></div>
+<div class="stat"><span class="small">Recent resistance</span><strong id="resistance">--</strong></div>
+</div>
+<p class="small">These levels are calculated from the most recent available crypto candles. Other markets require a connected data feed.</p>
+</section>
+
+<section class="panel">
+<h2>Capital Protection Calculator</h2>
+<div class="controls">
+<div><label>Account balance</label><input id="balance" type="number" value="100" min="0"></div>
+<div><label>Risk per trade (%)</label><input id="risk" type="number" value="1" min="0.1" max="5" step="0.1"></div>
+</div>
+<button onclick="calculateRisk()">CALCULATE RISK LIMIT</button>
+<div id="riskResult" class="result">Enter your balance and risk percentage.</div>
+<p class="small">This calculates a cash risk limit only. It does not calculate broker-specific lot sizes, pip values or contract specifications.</p>
+</section>
+
+<section class="panel">
+<h2>Trading Protection Checklist</h2>
+<div class="result">✓ Avoid treating an unfinished candle as a confirmed signal.</div>
+<div class="result">✓ Check higher timeframes before considering an entry.</div>
+<div class="result">✓ Check spreads, volatility and upcoming economic news.</div>
+<div class="result">✓ Set a stop loss and decide your risk before trading.</div>
+<div class="result">✓ Do not trade when data is missing or indicators conflict.</div>
+<div class="result">✓ A signal is not a promise of future price movement.</div>
+</section>
+
+<section class="panel">
+<h2>Market Intelligence Status</h2>
+<div class="result">TradingView chart: <span class="good">External chart widget</span></div>
+<div class="result">Crypto candle analysis: <span id="cryptoStatus" class="warn">Not connected</span></div>
+<div class="result">Forex / metals / indices analysis: <span class="warn">Licensed live feed not connected</span></div>
+<div class="result">Exness account: <span class="warn">Not connected</span></div>
+<div class="result">Economic calendar protection: <span class="warn">Not connected</span></div>
+<div class="result">Background phone push alerts: <span class="warn">Not configured</span></div>
+<p class="small">Never enter your Exness password, API secret or account credentials into this public website.</p>
+</section>
+
+<section class="panel">
+<h2>Useful Market Resources</h2>
+<p><a href="https://www.tradingview.com/economic-calendar/" target="_blank" rel="noopener">TradingView Economic Calendar</a></p>
+<p><a href="https://www.tradingview.com/markets/" target="_blank" rel="noopener">TradingView Markets</a></p>
+<p><a href="https://www.binance.com/" target="_blank" rel="noopener">Binance public market data</a></p>
+</section>
+</main>
+
+<footer>SAMTECH FX369 • Analysis assistance only • Trade responsibly</footer>
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+<script>
+const instruments={
+forex:[
+["EURUSD","FX:EURUSD"],["GBPUSD","FX:GBPUSD"],["USDJPY","FX:USDJPY"],
+["USDCHF","FX:USDCHF"],["USDCAD","FX:USDCAD"],["AUDUSD","FX:AUDUSD"],
+["NZDUSD","FX:NZDUSD"],["EURGBP","FX:EURGBP"],["EURJPY","FX:EURJPY"],
+["GBPJPY","FX:GBPJPY"],["AUDJPY","FX:AUDJPY"],["EURAUD","FX:EURAUD"],
+["EURCHF","FX:EURCHF"],["EURCAD","FX:EURCAD"],["EURNZD","FX:EURNZD"],
+["GBPAUD","FX:GBPAUD"],["GBPCAD","FX:GBPCAD"],["GBPCHF","FX:GBPCHF"],
+["GBPNZD","FX:GBPNZD"],["AUDCAD","FX:AUDCAD"],["AUDCHF","FX:AUDCHF"],
+["AUDNZD","FX:AUDNZD"],["CADJPY","FX:CADJPY"],["CADCHF","FX:CADCHF"],
+["CHFJPY","FX:CHFJPY"],["NZDJPY","FX:NZDJPY"],["NZDCAD","FX:NZDCAD"],
+["NZDCHF","FX:NZDCHF"]
+],
+metals:[["Gold","OANDA:XAUUSD"],["Silver","OANDA:XAGUSD"]],
+indices:[["S&P 500","SP:SPX"],["NASDAQ 100","NASDAQ:NDX"],["Dow Jones","DJ:DJI"],["DAX","XETR:DAX"],["FTSE 100","TVC:UKX"],["Nikkei 225","TVC:NI225"]],
+crypto:[["Bitcoin","BTCUSDT"],["Ethereum","ETHUSDT"],["Solana","SOLUSDT"],["XRP","XRPUSDT"],["BNB","BNBUSDT"],["Cardano","ADAUSDT"],["Dogecoin","DOGEUSDT"],["TRON","TRXUSDT"],["Avalanche","AVAXUSDT"],["Chainlink","LINKUSDT"],["Polkadot","DOTUSDT"],["Litecoin","LTCUSDT"],["Bitcoin Cash","BCHUSDT"],["Ethereum Classic","ETCUSDT"],["Stellar","XLMUSDT"]]
+};
+
+let candles=[];
+let lastAnalysis=null;
+let chartWidget=null;
+
+function marketChanged(){
+ const category=document.getElementById("market").value;
+ const pair=document.getElementById("pair");
+ pair.innerHTML="";
+ instruments[category].forEach(item=>{
+  const option=document.createElement("option");
+  option.value=item[0];
+  option.textContent=item[0];
+  pair.appendChild(option);
+ });
+ updateChart();
+ clearAnalysis();
+}
+
+function selectedSymbol(){
+ const category=document.getElementById("market").value;
+ const selected=document.getElementById("pair").value;
+ const item=instruments[category].find(x=>x[0]===selected);
+ return item?item[1]:"FX:EURUSD";
+}
+
+function updateChart(){
+ const container=document.getElementById("chart");
+ container.innerHTML="";
+ if(typeof TradingView==="undefined"){
+  container.textContent="TradingView chart could not load. Check your internet connection.";
+  return;
+ }
+ const interval=document.getElementById("timeframe").value;
+ chartWidget=new TradingView.widget({
+  autosize:true,
+  symbol:selectedSymbol(),
+  interval:interval,
+  timezone:"Etc/UTC",
+  theme:"dark",
+  style:"1",
+  locale:"en",
+  enable_publishing:false,
+  allow_symbol_change:true,
+  container_id:"chart"
+ });
+}
+
+function clearAnalysis(){
+ candles=[];
+ lastAnalysis=null;
+ document.getElementById("signal").className="signal wait";
+ document.getElementById("signal").textContent="WAIT";
+ document.getElementById("signalSummary").textContent="Run analysis for the selected market.";
+ document.getElementById("dataStatus").textContent="Not checked";
+ ["price","rsi","ema20","ema50","macd","support","resistance"].forEach(id=>document.getElementById(id).textContent="--");
+ document.getElementById("cryptoStatus").textContent="Not connected";
+}
+
+async function loadCryptoCandles(){
+ const symbol=document.getElementById("pair").value;
+ const interval=document.getElementById("timeframe").value;
+ const map={"1":"1m","5":"5m","15":"15m","30":"30m","60":"1h","240":"4h","D":"1d","W":"1w"};
+ const url="https://api.binance.com/api/v3/klines?symbol="+encodeURIComponent(symbol)+"&interval="+map[interval]+"&limit=150";
+ const response=await fetch(url);
+ if(!response.ok)throw new Error("Public market-data request failed.");
+ const data=await response.json();
+ if(!Array.isArray(data)||data.length<60)throw new Error("Not enough candle data.");
+ // Exclude the currently forming candle.
+ return data.slice(0,-1).map(k=>({
+  time:Number(k[0]),open:Number(k[1]),high:Number(k[2]),
+  low:Number(k[3]),close:Number(k[4]),volume:Number(k[5])
+ }));
+}
+
+function ema(values,period){
+ const multiplier=2/(period+1);
+ let result=values[0];
+ for(let i=1;i<values.length;i++)result=values[i]*multiplier+result*(1-multiplier);
+ return result;
+}
+
+function rsi(values,period=14){
+ let gains=0,losses=0;
+ for(let i=1;i<=period;i++){
+  const change=values[i]-values[i-1];
+  gains+=Math.max(change,0);
+  losses+=Math.max(-change,0);
+ }
+ let avgGain=gains/period,avgLoss=losses/period;
+ for(let i=period+1;i<values.length;i++){
+  const change=values[i]-values[i-1];
+  avgGain=(avgGain*(period-1)+Math.max(change,0))/period;
+  avgLoss=(avgLoss*(period-1)+Math.max(-change,0))/period;
+ }
+ if(avgLoss===0)return 100;
+ return 100-(100/(1+avgGain/avgLoss));
+}
+
+function calculateLevels(data){
+ const recent=data.slice(-30);
+ return {
+  support:Math.min(...recent.map(x=>x.low)),
+  resistance:Math.max(...recent.map(x=>x.high))
+ };
+}
+
+function formatPrice(value){
+ return Number(value).toLocaleString(undefined,{maximumFractionDigits:8});
+}
+
+async function analyse(){
+ const category=document.getElementById("market").value;
+ if(category!=="crypto"){
+  clearAnalysis();
+  document.getElementById("signalSummary").textContent=
+   "WAIT: The chart is available, but a licensed analysis data feed for this market is not connected. No BUY or SELL signal will be invented.";
+  document.getElementById("dataStatus").textContent="Feed unavailable";
+  document.getElementById("reasonContent").textContent=
+   "A visible chart is not the same as an authorized data feed. Connect a properly licensed feed before calculating indicators or issuing signals.";
+  lastAnalysis={signal:"WAIT",reasons:["Live analysis feed is not connected.","No verified indicator readings are available.","Do not trade based on an unverified signal."]};
+  return;
+ }
+ try{
+  document.getElementById("dataStatus").textContent="Loading...";
+  document.getElementById("cryptoStatus").textContent="Loading public candles...";
+  const data=await loadCryptoCandles();
+  candles=data;
+  const closes=data.map(x=>x.close);
+  const price=closes[closes.length-1];
+  const fast=ema(closes.slice(-100),20);
+  const slow=ema(closes.slice(-100),50);
+  const currentRsi=rsi(closes);
+  const macdFast=ema(closes.slice(-60),12);
+  const macdSlow=ema(closes.slice(-60),26);
+  const macdValue=macdFast-macdSlow;
+  const levels=calculateLevels(data);
+  const reasons=[];
+  let bullish=0,bearish=0;
+
+  if(fast>slow){bullish++;reasons.push("EMA 20 is above EMA 50: short-term trend is upward.");}
+  else{bearish++;reasons.push("EMA 20 is below EMA 50: short-term trend is downward.");}
+
+  if(price>fast){bullish++;reasons.push("Price is above EMA 20.");}
+  else{bearish++;reasons.push("Price is below EMA 20.");}
+
+  if(currentRsi>=50&&currentRsi<70){bullish++;reasons.push("RSI supports positive momentum without being extremely overbought.");}
+  else if(currentRsi<50&&currentRsi>30){bearish++;reasons.push("RSI indicates weaker momentum.");}
+  else{reasons.push("RSI is at an extreme or neutral area; this reduces signal quality.");}
+
+  if(macdValue>0){bullish++;reasons.push("MACD line estimate is positive.");}
+  else{bearish++;reasons.push("MACD line estimate is negative.");}
+
+  const mode=document.getElementById("mode").value;
+  const threshold=mode==="strict"?4:3;
+  let signal="WAIT";
+  if(bullish>=threshold&&bullish>bearish)signal="BUY";
+  if(bearish>=threshold&&bearish>bullish)signal="SELL";
+
+  const range=levels.resistance-levels.support;
+  const nearBoundary=range>0&&(
+   price-levels.support<range*.05||
+   levels.resistance-price<range*.05
+  );
+  if(nearBoundary&&signal!=="WAIT"){
+   reasons.push("Price is very close to a recent support or resistance boundary. Breakout confirmation is needed.");
+   signal="WAIT";
+  }
+
+  if(bullish===bearish){
+   reasons.push("Bullish and bearish evidence is conflicting.");
+   signal="WAIT";
+  }
+
+  reasons.push("This is a basic indicator screen, not a complete multi-timeframe or news-verified strategy.");
+  reasons.push("A BUY or SELL can fail. Check spread, higher timeframes, news and risk before acting.");
+
+  document.getElementById("price").textContent=formatPrice(price);
+  document.getElementById("rsi").textContent=currentRsi.toFixed(2);
+  document.getElementById("ema20").textContent=formatPrice(fast);
+  document.getElementById("ema50").textContent=formatPrice(slow);
+  document.getElementById("macd").textContent=macdValue>0?"Positive":"Negative";
+  document.getElementById("support").textContent=formatPrice(levels.support);
+  document.getElementById("resistance").textContent=formatPrice(levels.resistance);
+  document.getElementById("dataStatus").textContent="Public candles loaded";
+  document.getElementById("cryptoStatus").textContent="Connected for this analysis";
+
+  const signalBox=document.getElementById("signal");
+  signalBox.textContent=signal;
+  signalBox.className="signal "+(signal==="BUY"?"buy":signal==="SELL"?"sell":"wait");
+  document.getElementById("signalSummary").textContent=
+   signal==="WAIT"?"No trade: conditions are not sufficiently aligned.":signal+
+   " conditions detected. This is an analytical indication, not a guaranteed prediction.";
+
+  lastAnalysis={signal,reasons,price,rsi:currentRsi,bullish,bearish,levels};
+  document.getElementById("reasonContent").innerHTML=
+   "<div>"+reasons.map(x=>"<p>• "+escapeHTML(x)+"</p>").join("")+"</div>";
+ }catch(error){
+  document.getElementById("dataStatus").textContent="Unavailable";
+  document.getElementById("cryptoStatus").textContent="Data request failed";
+  document.getElementById("signal").textContent="WAIT";
+  document.getElementById("signal").className="signal wait";
+  document.getElementById("signalSummary").textContent=
+   "No verified data was received. Check your internet connection and try again.";
+  lastAnalysis={signal:"WAIT",reasons:["Market data could not be loaded.","No verified signal is available.","Do not trade using missing data."]};
+  document.getElementById("reasonContent").textContent=lastAnalysis.reasons.join(" ");
+ }
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+
+function showReasons(){
+ const box=document.getElementById("reasons");
+ box.style.display=box.style.display==="none"?"block":"none";
+ if(lastAnalysis){
+  document.getElementById("reasonContent").innerHTML=
+   lastAnalysis.reasons.map(x=>"<p>• "+escapeHTML(x)+"</p>").join("");
+ }else{
+  document.getElementById("reasonContent").textContent="Run analysis to see the reasons.";
+ }
+}
+
+function calculateRisk(){
+ const balance=Number(document.getElementById("balance").value);
+ const risk=Number(document.getElementById("risk").value);
+ const output=document.getElementById("riskResult");
+ if(!Number.isFinite(balance)||!Number.isFinite(risk)||balance<=0||risk<=0||risk>5){
+  output.textContent="Enter a positive balance and a risk percentage from 0.1% to 5%.";
+  return;
+ }
+ const amount=balance*risk/100;
+ output.textContent="Maximum planned loss for this trade: "+amount.toFixed(2)+
+ ". This is "+risk+"% of your account balance. It is not a position-size calculation.";
+}
+
+marketChanged();
+calculateRisk();
+</script>
+</body>
+</html>
